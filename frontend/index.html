@@ -12,11 +12,19 @@
     <a class="brand" href="index.html" aria-label="CampusRide home">Campus<span>Ride</span></a>
     <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav>
+      <a href="index.html">Home</a>
       <a href="find-ride.html">Find a ride</a>
       <a href="offer-ride.html">Offer a ride</a>
       <a href="booking.html">My bookings</a>
       <a href="login.html" id="nav-login" class="nav-accent">Login</a>
-      <a href="#" id="logout-link" class="nav-accent hidden">Logout</a>
+      <div class="profile-menu hidden">
+        <button class="profile-button" type="button" aria-label="Open profile menu" aria-expanded="false" aria-haspopup="true"><span id="profile-avatar" class="avatar">U</span><span class="profile-chevron" aria-hidden="true">⌄</span></button>
+        <div class="profile-dropdown">
+          <div class="profile-summary"><span class="profile-summary-name" id="profile-name">CampusRide user</span><span class="profile-summary-email" id="profile-email"></span></div>
+          <a href="profile.html">My profile</a>
+          <a href="#" id="logout-link">Log out</a>
+        </div>
+      </div>
     </nav>
   </header>
   <main>
@@ -35,14 +43,25 @@
         <div class="route-icon" aria-hidden="true">↗</div>
         <p class="eyebrow">YOUR NEXT RIDE</p>
         <h2>Same way?<br>Share the journey.</h2>
-        <div class="route-line"><span></span><div><b>Home</b><small>Pickup point</small></div></div>
-        <div class="route-line"><span></span><div><b>Campus</b><small>Destination</small></div></div>
+        <div class="route-line route-start"><span></span><div><b>Home</b><small>Pickup point</small></div></div>
+        <div class="route-path" aria-hidden="true"><span></span></div>
+        <div class="route-line route-end"><span></span><div><b>Campus</b><small>Destination</small></div></div>
+        <div class="ride-badge"><span aria-hidden="true">✦</span> Your route, together</div>
       </div>
     </section>
     <section class="features">
       <article class="reveal"><b>01</b><h3>Find a ride</h3><p>Search available rides by pickup and destination.</p></article>
       <article class="reveal"><b>02</b><h3>Offer a seat</h3><p>Publish your route and let fellow students request a seat.</p></article>
       <article class="reveal"><b>03</b><h3>Travel together</h3><p>Coordinate your trip with ride and booking details.</p></article>
+    </section>
+    <section class="home-cta reveal">
+      <span class="eyebrow">READY WHEN YOU ARE</span>
+      <h2>Make your next trip a shared one.</h2>
+      <p>Find a ride that fits your route or offer a seat to someone heading your way.</p>
+      <div class="actions">
+        <a class="btn primary" href="find-ride.html">Explore rides <span aria-hidden="true">→</span></a>
+        <a class="btn secondary" href="offer-ride.html">Share your ride</a>
+      </div>
     </section>
   </main>
   <footer>© 2026 CampusRide · Built for campus communities</footer>

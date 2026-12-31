@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile | CampusRide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Campus<span>Ride</span></a>
+    <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="find-ride.html">Find a ride</a>
+      <a href="offer-ride.html">Offer a ride</a>
+      <a href="booking.html">My bookings</a>
+      <a href="login.html" id="nav-login" class="nav-accent">Login</a>
+      <div class="profile-menu hidden">
+        <button class="profile-button" type="button" aria-label="Open profile menu" aria-expanded="false" aria-haspopup="true"><span id="profile-avatar" class="avatar">U</span><span class="profile-chevron" aria-hidden="true">⌄</span></button>
+        <div class="profile-dropdown">
+          <div class="profile-summary"><span class="profile-summary-name" id="profile-name">CampusRide user</span><span class="profile-summary-email" id="profile-email"></span></div>
+          <a href="profile.html">My profile</a>
+          <a href="#" id="logout-link">Log out</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="page">
+    <section class="form-card wide profile-page-card reveal">
+      <div class="profile-page-heading">
+        <span id="profile-page-avatar" class="avatar profile-page-avatar">U</span>
+        <div><span class="eyebrow">YOUR ACCOUNT</span><h1 id="profile-page-name">My profile</h1></div>
+      </div>
+      <div class="profile-details">
+        <div class="profile-detail"><span>Full name</span><strong id="profile-detail-name">Sign in to view your profile.</strong></div>
+        <div class="profile-detail"><span>Email address</span><strong id="profile-detail-email">-</strong></div>
+        <div class="profile-detail"><span>College</span><strong id="profile-detail-college">-</strong></div>
+      </div>
+      <div id="profile-guest" class="profile-guest">Your profile details appear here after you log in. <a href="login.html">Log in</a> or <a href="register.html">create an account</a>.</div>
+    </section>
+  </main>
+  <footer>© 2026 CampusRide · Built for campus communities</footer>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    if (localStorage.getItem("campusride_token")) {
+      document.getElementById("profile-guest").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

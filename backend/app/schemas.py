@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 class RegisterIn(BaseModel):
@@ -44,3 +45,17 @@ class BookingOut(BaseModel):
     ride_id: int
     passenger_id: int
     status: str
+
+class BookingDecision(BaseModel):
+    status: Literal["confirmed", "declined"]
+
+class BookingRequestIn(BaseModel):
+    pickup_location: str = Field(min_length=2, max_length=200)
+    drop_location: str = Field(min_length=2, max_length=200)
+
+class PickupVerificationIn(BaseModel):
+    pin: str = Field(pattern=r"^\d{6}$")
+
+class LocationUpdate(BaseModel):
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
